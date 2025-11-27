@@ -1,0 +1,21 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <!-- Blue to Purple Gradient -->
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background: Rounded Rectangle -->
+  <rect width="128" height="128" rx="28" fill="url(#grad)" />
+
+  <!-- Discount Tag: Located inside the glass area -->
+  <path d="M42 48 H62 L72 58 L52 78 L42 68 Z" fill="#ffffff" opacity="0.9" />
+  <!-- Tag Hole -->
+  <circle cx="48" cy="54" r="3" fill="#3b82f6" />
+
+  <!-- Magnifying Glass -->
+  <circle cx="64" cy="64" r="32" stroke="white" stroke-width="8" fill="none" />
+  <line x1="88" y1="88" x2="110" y2="110" stroke="white" stroke-width="8" stroke-linecap="round" />
+</svg>

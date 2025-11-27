@@ -1,0 +1,18 @@
+.ai-coupon-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white; border: none; padding: 6px 12px; margin-left: 8px;
+  border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 12px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2); transition: transform 0.2s;
+}
+.ai-coupon-btn:hover { transform: scale(1.05); }
+
+.ai-coupon-list {
+  position: absolute; background: white; border: 1px solid #ddd;
+  border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  margin-top: 5px; z-index: 99999; min-width: 200px; overflow: hidden;
+}
+.ai-coupon-item {
+  padding: 10px; border-bottom: 1px solid #eee; cursor: pointer;
+  display: flex; justify-content: space-between; font-family: sans-serif; font-size: 13px;
+}
+.ai-coupon-item:hover { background: #f8f9fa; color: #764ba2; }
