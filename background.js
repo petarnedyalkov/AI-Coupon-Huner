@@ -5,6 +5,10 @@ const MODEL_ID = "gemini-2.0-flash";
 
 const cache = {}; 
 
+// Configure this to your deployed proxy base URL (no trailing slash), e.g.:
+// https://your-domain.vercel.app
+const PROXY_BASE_URL = "https://your-domain.vercel.app";
+
 const createPrompt = (domain) => {
   return `
     You are a coupon code expert.
@@ -81,14 +85,36 @@ async function fetchCodesFromGemini(domain, apiKey) {
   }
 }
 
+async function fetchCodesViaProxy(domain) {
+  if (cache[domain]) {
+    console.log(`Serving ${domain} from cache.`);
+    return cache[domain];
+  }
+
+  const url = `${PROXY_BASE_URL}/api/coupons?domain=${encodeURIComponent(domain)}`;
+
+  try {
+    const response = await fetch(url, { method: "GET" });
+    const data = await response.json();
+
+    if (data.error) {
+      throw new Error(data.error);
+    }
+
+    const codes = Array.isArray(data.codes) ? data.codes : [];
+    if (codes.length > 0) cache[domain] = codes;
+    return codes;
+  } catch (error) {
+    console.error("Proxy Fetch Error:", error);
+    throw error;
+  }
+}
+
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === "FETCH_CODES") {
     const domain = new URL(request.url).hostname.replace(/^www\./, '');
     
-    // ⚠️ PASTE YOUR KEY INSIDE THE QUOTES BELOW ⚠️
-    const HARDCODED_KEY = "AIzaSyDmb_6br685R1FQrsloq8n8gup-3jnFJj4"; 
-
-    fetchCodesFromGemini(domain, HARDCODED_KEY)
+    fetchCodesViaProxy(domain)
       .then(codes => sendResponse({ codes }))
       .catch(err => sendResponse({ error: err.message }));
       
